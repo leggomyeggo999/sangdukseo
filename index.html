@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangduk Seo - SSEO LLC</title>
+<meta name="description" content="Clarity in an accelerating world. I help organizations navigate transformation - embedding intelligence, redesigning operations, and building what's next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17150f;
+    --ink-soft: #4c4638;
+    --ink-faint: #8a8271;
+    --paper: #f7f4ec;
+    --paper-raised: #fdfbf6;
+    --line: #e2dccc;
+    --accent: #b4552d;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    padding: 10px 22px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(90px, 14vh, 170px) 0 clamp(70px, 11vh, 130px);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.9rem, 7.5vw, 5.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    max-width: 15ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero p {
+    margin-top: 36px;
+    max-width: 56ch;
+    font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 44px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 32px;
+    border-radius: 999px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-cta svg { transition: transform 0.2s ease; }
+  .hero-cta:hover svg { transform: translateX(3px); }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: clamp(70px, 10vh, 120px) 0; }
+  .section-line { border-top: 1px solid var(--line); }
+
+  .kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .section-intro {
+    max-width: 52ch;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: clamp(48px, 7vw, 80px);
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .service {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 34px 30px 40px;
+    background: var(--paper);
+    transition: background 0.25s ease;
+  }
+  .service:hover { background: var(--paper-raised); }
+  .service .num {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 26px;
+  }
+  .service h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.28rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    margin-bottom: 14px;
+  }
+  .service p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ---------- Philosophy ---------- */
+  .philosophy { background: var(--ink); color: var(--paper); }
+  .philosophy .kicker { color: var(--accent); }
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(36px, 5vw, 64px);
+  }
+  .tenet h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .tenet .rule {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin-bottom: 24px;
+  }
+  .tenet p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--paper) 72%, var(--ink));
+  }
+
+  /* ---------- Outcomes ---------- */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    margin-bottom: clamp(60px, 9vw, 100px);
+  }
+  .outcome {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    padding: clamp(32px, 4vw, 48px);
+  }
+  .outcome .stat {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3.4rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .outcome .client {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .outcome p {
+    margin-top: 14px;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .pullquote {
+    max-width: 34ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pullquote blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; }
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .contact p {
+    margin: 28px auto 0;
+    max-width: 44ch;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .contact .hero-cta { margin-top: 40px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 48px;
+  }
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-brand .name {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+  .footer-brand p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--ink-faint);
+    max-width: 40ch;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+  .footer-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s ease;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .copyright {
+    margin-top: 48px;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px) {
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .philosophy-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .services { grid-template-columns: 1fr; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">Sangduk Seo</a>
+      <a class="nav-cta" href="mailto:hello@sangseo.me">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Clarity in an <em>accelerating</em> world.</h1>
+      <p>I help organizations navigate transformation - embedding intelligence, redesigning operations, and building what&rsquo;s next. Practical expertise bridging product, engineering, strategy, and operations.</p>
+      <a class="hero-cta" href="mailto:hello@sangseo.me">
+        Start a conversation
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </div>
+
+  <div class="section-line"></div>
+
+  <div class="wrap">
+    <section id="services">
+      <div class="kicker">What I Do</div>
+      <p class="section-intro">I work directly with you. Hands-on expertise applied to your most complex challenges.</p>
+
+      <div class="services">
+        <div class="service">
+          <span class="num">01</span>
+          <h3>Process Discovery &amp; Improvement</h3>
+          <p>Uncovering inefficiencies and redesigning how work flows. I dismantle operational friction and rebuild human organization for goal achievement.</p>
+        </div>
+        <div class="service">
+          <span class="num">02</span>
+          <h3>AI Transformation</h3>
+          <p>Embedding AI into operations, culture, and decision-making in meaningful, non-superficial ways. Not just tools, but capabilities.</p>
+        </div>
+        <div class="service">
+          <span class="num">03</span>
+          <h3>Fractional Head of Engineering / Product</h3>
+          <p>Senior engineering and product leadership on demand. I step in as a trusted executive layer, setting direction, scaling teams, and bridging the gap until the right permanent hire is in place.</p>
+        </div>
+        <div class="service">
+          <span class="num">04</span>
+          <h3>Product 0&rarr;1 &amp; Growth</h3>
+          <p>Taking ideas from nothing to market and scaling what works. A bespoke approach to finding product-market fit.</p>
+        </div>
+        <div class="service">
+          <span class="num">05</span>
+          <h3>Strategy &amp; Operations</h3>
+          <p>Building the operational scaffolding and creating visibility into the organization. From roadmap clarity to cross-functional alignment.</p>
+        </div>
+        <div class="service">
+          <span class="num">06</span>
+          <h3>Legacy Tech Stack Modernization</h3>
+          <p>Navigating the transition from aging infrastructure to modern, maintainable systems without halting the business that depends on them.</p>
+        </div>
+        <div class="service">
+          <span class="num">07</span>
+          <h3>Due Diligence</h3>
+          <p>Technical and operational diligence for investors, acquirers, and leadership teams. I surface the risks and opportunities that standard reviews miss.</p>
+        </div>
+        <div class="service">
+          <span class="num">08</span>
+          <h3>Growth Marketing Tech Implementation</h3>
+          <p>Architecting the data and tooling layer that makes growth programs actually work - from attribution infrastructure to marketing automation.</p>
+        </div>
+        <div class="service">
+          <span class="num">09</span>
+          <h3>Onshore / Offshore Resourcing &amp; Migration</h3>
+          <p>Designing and executing distributed team strategies that hold. I handle the structure, the transition, and the cultural considerations that determine whether it lasts.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="philosophy">
+    <div class="wrap">
+      <div class="kicker">My Philosophy</div>
+      <div class="philosophy-grid">
+        <div class="tenet">
+          <h3>Truth over comfort</h3>
+          <div class="rule"></div>
+          <p>I don&rsquo;t tell clients what they want to hear. I illuminate the reality of their operations, even when it is uncomfortable.</p>
+        </div>
+        <div class="tenet">
+          <h3>Subtraction before addition</h3>
+          <div class="rule"></div>
+          <p>Before I implement new systems or artificial intelligence, I eliminate the processes that shouldn&rsquo;t exist in the first place.</p>
+        </div>
+        <div class="tenet">
+          <h3>Bespoke by default</h3>
+          <div class="rule"></div>
+          <p>I don&rsquo;t believe in playbooks. Every organization has unique cultural and operational debt. My solutions are tailored to your specific reality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="outcomes">
+      <div class="kicker">Proven Outcomes</div>
+      <p class="section-intro">I measure success not by the elegance of slide decks, but by tangible impact on your bottom line. I&rsquo;ve partnered with organizations to navigate their most consequential transitions.</p>
+
+      <div class="outcomes-grid">
+        <div class="outcome">
+          <div class="stat">40%</div>
+          <div class="client">Global Financial Institution</div>
+          <p>Reduction in operational overhead through targeted AI integration and process subtraction, delivering $120M in annualized savings.</p>
+        </div>
+        <div class="outcome">
+          <div class="stat">0&rarr;1</div>
+          <div class="client">Series C Enterprise SaaS</div>
+          <p>Designed and launched their flagship AI product line, securing $40M in new ARR within the first four quarters.</p>
+        </div>
+      </div>
+
+      <div class="pullquote">
+        <blockquote>&ldquo;The most complex problems are rarely solved by adding more complexity. They are solved by stripping away the unnecessary until only the truth remains.&rdquo;</blockquote>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-line"></div>
+
+  <div class="wrap">
+    <section class="contact" id="contact">
+      <h2>Begin a Conversation</h2>
+      <p>I take on a limited number of engagements at a time to stay deeply involved in each one.</p>
+      <a class="hero-cta" href="mailto:hello@sangseo.me">
+        Get in Touch
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">SSEO LLC</div>
+        <p>Operating at the intersection of human expertise and machine intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:hello@sangseo.me">hello@sangseo.me</a>
+        <a href="https://www.linkedin.com/in/sangdukseo" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 SSEO LLC. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
